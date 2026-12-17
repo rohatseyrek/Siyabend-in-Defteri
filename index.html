@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matematik defteri</title>
+<meta name="claude:search" content="A practice notebook for 7th grade maths in Turkish and German with exam-style multiple choice word problems. Pick a topic such as integers, fractions, equations, ratios, percentages or angles at three levels, answer generated questions and get instant feedback with worked solutions. Looks like a squared school exercise book with a yellow pencil header. Also called a maths drill, worksheet or Mathe-Heft.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1729);--grid:light-dark(#dfe9f8,#1a2742);--ink:light-dark(#14233c,#e8eefb);--soft:light-dark(#53627c,#9fb0cf);
+--card:light-dark(#ffffff,#152039);--line:light-dark(#c9d6ea,#2a3a5c);--yel:#ffd23f;--yelink:#2a2100;--blue:light-dark(#1d5fd1,#7aa7ff);
+--red:light-dark(#d62839,#ff6b7a);--ok:light-dark(#178a4c,#4fd18b);--key:light-dark(#eef3fb,#1d2a47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--yel);color:var(--yelink);padding-block:18px;position:relative;overflow:hidden}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{font-size:clamp(30px,5vw,46px);font-weight:700;flex:1 1 auto}
+header p{margin:4px 0 0;font-weight:600}
+.pencil{position:absolute;right:-30px;bottom:-14px;width:340px;opacity:.9;pointer-events:none}
+.lang{display:flex;background:#fff6c9;border-radius:999px;padding:4px;position:relative;z-index:1}
+.lang button{min-height:40px;padding:0 16px;border-radius:999px;font-weight:800;color:var(--yelink)}
+.lang button[aria-pressed=true]{background:var(--yelink);color:var(--yel)}
+main{padding-block:24px 40px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.pencil{display:none}}
+.topics{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.topics button{min-height:44px;padding:0 16px;border-radius:12px;background:var(--card);border:2px solid var(--line);font-weight:800}
+.topics button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sheet{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,32px);box-shadow:0 6px 0 var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lv{display:flex;gap:6px}
+.lv button{min-height:40px;padding:0 14px;border-radius:10px;background:var(--key);font-weight:800;font-size:15px}
+.lv button[aria-pressed=true]{background:var(--blue);color:#fff}
+.streak{font-weight:800;color:var(--soft)}
+.streak b{color:var(--ink);font-family:Fredoka,sans-serif;font-size:22px}
+.tag{font-weight:800;color:var(--blue);font-size:15px}
+#q{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(24px,4.4vw,40px);line-height:1.3;margin:10px 0 18px;min-height:2.6em;display:flex;align-items:center;flex-wrap:wrap;gap:.25em}
+#q.text{font-family:Nunito,sans-serif;font-weight:700;font-size:clamp(19px,2.6vw,24px);line-height:1.45;display:block}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .1em}
+.fr span:first-child{border-bottom:.08em solid currentColor;padding:0 .15em .06em}
+.fr span:last-child{padding-top:.06em}
+.ans{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+#a{flex:1 1 200px;font:700 28px/1 Fredoka,sans-serif;padding:12px 16px;border-radius:12px;border:3px solid var(--line);background:var(--bg);color:var(--ink);min-height:60px}
+#a.bad{border-color:var(--red)}#a.good{border-color:var(--ok)}
+.go{min-height:60px;padding:0 26px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:800;font-size:18px}
+.unit{align-self:center;font-weight:800;font-size:20px;color:var(--soft)}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.pad button{min-height:52px;border-radius:10px;background:var(--key);font:600 22px Fredoka,sans-serif}
+.pad button:active{transform:translateY(2px)}
+#fb{margin-top:16px;border-radius:14px;padding:14px 16px;display:none;font-weight:600}
+#fb.show{display:block}
+#fb.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);border:2px solid var(--ok)}
+#fb.no{background:color-mix(in srgb,var(--red) 10%,transparent);border:2px solid var(--red)}
+#fb h3{font-size:22px;margin-bottom:6px}
+#fb .steps{font-family:Fredoka,sans-serif;font-weight:500;font-size:19px;line-height:1.6}
+.row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ghost{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);font-weight:800}
+aside{display:grid;gap:16px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.box h2{font-size:22px;margin-bottom:12px}
+.big{display:flex;gap:16px}
+.big div{flex:1}
+.big b{display:block;font:700 34px/1 Fredoka,sans-serif}
+.big span{color:var(--soft);font-size:14px;font-weight:700}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;font-size:15px;font-weight:700}
+.bar i{grid-column:1/-1;height:10px;border-radius:99px;background:var(--key);overflow:hidden;display:block}
+.bar i s{display:block;height:100%;background:var(--blue);text-decoration:none}
+.bar em{font-style:normal;color:var(--soft)}
+.lesson{margin-top:8px}
+.lesson h2{font-size:clamp(26px,3.4vw,34px);margin:28px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.cards article{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px}
+.cards h3{font-size:21px;margin-bottom:8px}
+.cards p{margin:0 0 10px}
+.cards .ex{font-family:Fredoka,sans-serif;font-weight:500;background:var(--key);border-radius:10px;padding:10px 12px;font-size:17px}
+.cards button{margin-top:12px;min-height:44px;padding:0 14px;border-radius:10px;background:var(--yel);color:var(--yelink);font-weight:800}
+footer{padding-block:20px 32px;color:var(--soft);font-size:14px}
+[hidden]{display:none!important}
+#q p{margin:0 0 10px}#q .scroll{overflow-x:auto;margin:4px 0 12px}
+table{border-collapse:collapse;font-size:17px}th,td{border:2px solid var(--line);padding:6px 12px;text-align:left;white-space:nowrap}th{background:var(--key);font-weight:800}
+.fig{display:block;width:100%;max-width:380px;margin:0 0 12px}.fig line{stroke:var(--ink);stroke-width:2.5}.fig text{fill:var(--blue);font:700 15px Nunito,sans-serif}.fig .lb{fill:var(--soft)}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ch button{min-height:56px;border-radius:12px;border:2px solid var(--line);background:var(--key);text-align:left;padding:10px 16px;font:600 20px Fredoka,sans-serif}
+.ch button b{color:var(--blue);margin-right:6px}
+.ch button.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.ch button.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--card))}
+@media(max-width:520px){.ch{grid-template-columns:minmax(0,1fr)}table{font-size:15px}th,td{padding:5px 8px}}
+.pool h2{font-size:clamp(26px,3.4vw,34px);margin:32px 0 6px}
+.pool>p{margin:0 0 10px;max-width:70ch}
+.pi{margin:0 0 4px;font-weight:700;color:var(--soft)}
+.wa{display:inline-flex;align-items:center;text-decoration:none;color:inherit;background:var(--card)}
+#copied{font-weight:700;color:var(--ok);min-height:1.5em;margin:8px 0}
+#rep{width:100%;min-height:180px;font:15px/1.4 Nunito,sans-serif;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.pe{background:var(--card);border:2px solid var(--line);border-left:6px solid var(--red);border-radius:14px;padding:14px 16px}
+.pe.fx{border-left-color:var(--ok)}
+.ph{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:800;color:var(--soft);margin-bottom:6px}
+.ph em{font-style:normal;color:var(--red)}.pe.fx .ph em{color:var(--ok)}
+.pq{font-weight:700;font-size:18px;line-height:1.45}.pq p{margin:0 0 8px}.pq .scroll{overflow-x:auto;margin:4px 0 8px}.pq table{font-size:15px}.pq th,.pq td{padding:4px 8px}.pq .fig{max-width:300px}
+.pe>p{margin:8px 0}.pe .bad{color:var(--red)}
+.pe details{margin:6px 0}.pe summary{cursor:pointer;font-weight:800;color:var(--blue);min-height:32px}
+.pe .steps{font-family:Fredoka,sans-serif;font-size:17px;line-height:1.6}
+.pe button{min-height:44px;padding:0 14px;border-radius:10px;background:var(--yel);color:var(--yelink);font-weight:800}
+.pop{animation:pop .35s ease}
+@keyframes pop{50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.pad button:active{transform:none}}
+</style>
+</head>
+<body>
+<header class="band">
+<svg class="pencil" viewBox="0 0 340 90" aria-hidden="true">
+<g transform="rotate(-8 170 45)">
+<rect x="40" y="30" width="230" height="34" rx="3" fill="#f4a300"/>
+<rect x="40" y="30" width="230" height="11" fill="#ffc53d"/>
+<rect x="40" y="53" width="230" height="11" fill="#d98a00"/>
+<rect x="270" y="28" width="34" height="38" rx="4" fill="#b7bcc6"/>
+<rect x="270" y="28" width="34" height="10" fill="#dde1e8"/>
+<rect x="300" y="28" width="30" height="38" rx="10" fill="#f28ba0"/>
+<path d="M40 30 L0 47 L40 64 Z" fill="#f3d9a7"/>
+<path d="M14 41 L0 47 L14 53 Z" fill="#2b2b2b"/>
+</g>
+</svg>
+<div class="wrap">
+<div>
+<h1 id="t-title">Matematik defteri</h1>
+<p id="t-sub">7. sınıf · LGS'ye hazırlık</p>
+</div>
+<div class="lang" role="group" aria-label="Dil / Sprache">
+<button id="l-tr" aria-pressed="true">TR</button>
+<button id="l-de" aria-pressed="false">DE</button>
+</div>
+</div>
+</header>
+
+<main class="band">
+<div class="wrap">
+<div class="topics" id="topics" role="group"></div>
+<div class="grid">
+<section class="sheet" aria-live="polite">
+<div class="top">
+<span class="tag" id="tag"></span>
+<div class="lv" id="lv" role="group"></div>
+</div>
+<div id="q"></div>
+<div class="ch" id="ch"></div>
+<form class="ans" id="form" autocomplete="off">
+<input id="a" inputmode="decimal" aria-label="Cevap">
+<span class="unit" id="unit"></span>
+<button class="go" id="go" type="submit">Kontrol et</button>
+</form>
+<div class="pad" id="pad"></div>
+<div id="fb" role="status"></div>
+</section>
+<aside>
+<div class="box">
+<div class="big">
+<div><b id="s-streak">0</b><span id="t-streak">seri</span></div>
+<div><b id="s-best">0</b><span id="t-best">en iyi seri</span></div>
+<div><b id="s-today">0</b><span id="t-today">bugün doğru</span></div>
+</div>
+</div>
+<div class="box">
+<h2 id="t-prog">İlerleme</h2>
+<div class="bars" id="bars"></div>
+</div>
+<div class="box">
+<h2 id="t-pool">Yanlışlarım</h2>
+<p class="pi" id="poolInfo"></p>
+<div class="row2"><button class="ghost" id="toPool">Listeye git</button></div>
+</div>
+</aside>
+</div>
+
+<section class="pool" id="pool">
+<h2 id="t-pool2">Yanlışlarım</h2>
+<p id="t-poolSub"></p>
+<div class="row2"><button class="go" id="copy">Raporu kopyala</button><a class="ghost wa" id="wa" href="#" target="_blank" rel="noopener">WhatsApp'ta gönder</a></div>
+<p id="copied" role="status"></p>
+<textarea id="rep" hidden readonly aria-label="Rapor"></textarea>
+<div id="plist"></div>
+<div class="row2"><button class="ghost" id="more" hidden>Daha fazla göster</button></div>
+</section>
+
+<section class="lesson">
+<h2 id="t-lesson">Konu anlatımı</h2>
+<div class="cards" id="cards"></div>
+</section>
+</div>
+</main>
+<footer class="band"><div class="wrap" id="t-foot">Sorular her seferinde yeniden üretilir. İlerleme yalnızca bu tarayıcıda saklanır.</div></footer>
+
+<script>
+{
+const M='−';
+const TX={
+tr:{title:'Matematik defteri',sub:"7. sınıf · LGS'ye hazırlık",check:'Kontrol et',next:'Sonraki soru',show:'Çözümü göster',streak:'seri',best:'en iyi seri',today:'bugün doğru',prog:'İlerleme',lesson:'Konu anlatımı',practice:'Bu konuyu çalış',
+foot:'Sorular her seferinde yeniden üretilir. İlerleme ve yanlışlar yalnızca bu tarayıcıda saklanır.',
+pool:'Yanlışlarım',poolSub:'Yanlış cevapladığın her soru buraya eklenir ve silinmez. Önce tekrar çözmeyi dene, sonra raporu kopyalayıp gönder.',poolInfo:(a,b)=>a?a+' soru havuzda · '+b+' tanesi tekrar çözüldü':'Henüz yanlış yok.',poolEmpty:'Henüz yanlış soru yok. Böyle devam!',toPool:'Listeye git',copy:'Raporu kopyala',wa:"WhatsApp'ta gönder",copied:'Kopyalandı. Mesaj olarak yapıştırabilirsin.',copyFail:'Otomatik kopyalanamadı. Aşağıdaki metni seçip kopyala.',retry:'Tekrar çöz',sol:'Doğru cevap ve çözüm',given:'Cevabın',right:'Doğru cevap',fixed:'Tekrar çözüldü',open:'Henüz çözülmedi',more:'Daha fazla göster',retryTag:'Tekrar',retryOk:'Bu soruyu artık çözdün. Havuzda “tekrar çözüldü” olarak işaretlendi.',
+repTitle:'Matematik defteri · rapor',repToday:'Bugün doğru',repBest:'En iyi seri',repTopics:'Konular',repPool:'Yanlış havuzu',repQ:'Soru',repFixed:(a,b)=>a+' soru ('+b+' tanesi tekrar çözüldü)',repMore:k=>'… ve '+k+' yanlış soru daha (sitede görülebilir)',fig:'Şekil',lv:['Kolay','Orta','Zor'],ok:['Doğru!','Harika!','Süper!','Aynen böyle!'],no:'Olmadı, birlikte bakalım',ans:'Cevap',del:'Sil',empty:'Önce bir cevap yaz.',invalid:'Bunu sayı olarak okuyamadım. Örnek: 12, −4, 3/5 veya 2,5',stars:n=>n+' doğru üst üste!',ansL:'Cevap',lang:'tr',
+fracHint:'Kesir cevabı 3/4 gibi yaz. Sadeleştirmek zorunda değilsin.',mixHint:'Tam sayılı kesri bileşik kesir olarak yaz: 2 1/3 yerine 7/3.',lvInfo:['Temel işlemler','Çok adımlı işlemler','LGS düzeyi problemler'],lgsTag:'4 şıklı',
+t:{int:'Tam sayılar',frac:'Kesirler',eq:'Denklemler',prop:'Oran-orantı',pct:'Yüzdeler',ang:'Açılar',lgs:'LGS yeni nesil',mix:'Karışık'}},
+de:{title:'Mathe-Heft',sub:'Klasse 7 · üben, prüfen, verstehen',check:'Prüfen',next:'Nächste Aufgabe',show:'Lösung zeigen',streak:'Serie',best:'beste Serie',today:'heute richtig',prog:'Fortschritt',lesson:'Erklärungen',practice:'Dieses Thema üben',
+foot:'Aufgaben werden jedes Mal neu erzeugt. Fortschritt und Fehler bleiben nur in diesem Browser.',
+pool:'Meine Fehler',poolSub:'Jede falsch beantwortete Aufgabe landet hier und wird nicht gelöscht. Versuch sie noch einmal und schick dann den Bericht.',poolInfo:(a,b)=>a?a+' Aufgaben gesammelt · '+b+' nachträglich gelöst':'Noch keine Fehler.',poolEmpty:'Noch keine falschen Aufgaben. Weiter so!',toPool:'Zur Liste',copy:'Bericht kopieren',wa:'Per WhatsApp senden',copied:'Kopiert. Du kannst ihn als Nachricht einfügen.',copyFail:'Kopieren hat nicht geklappt. Markiere den Text unten und kopiere ihn.',retry:'Nochmal lösen',sol:'Richtige Antwort und Lösung',given:'Deine Antwort',right:'Richtig',fixed:'Nachträglich gelöst',open:'Noch offen',more:'Mehr anzeigen',retryTag:'Nochmal',retryOk:'Jetzt hast du sie gelöst. In der Liste als „nachträglich gelöst“ markiert.',
+repTitle:'Mathe-Heft · Bericht',repToday:'Heute richtig',repBest:'Beste Serie',repTopics:'Themen',repPool:'Fehlersammlung',repQ:'Aufgabe',repFixed:(a,b)=>a+' Aufgaben ('+b+' nachträglich gelöst)',repMore:k=>'… und '+k+' weitere (auf der Seite sichtbar)',fig:'Figur',lv:['Leicht','Mittel','Schwer'],ok:['Richtig!','Klasse!','Super!','Genau so!'],no:'Nicht ganz, schauen wir zusammen',ans:'Antwort',del:'Lösch',empty:'Schreib zuerst eine Antwort.',invalid:'Das kann ich nicht als Zahl lesen. Beispiel: 12, −4, 3/5 oder 2,5',stars:n=>n+' richtig in Folge!',ansL:'Antwort',lang:'de',
+fracHint:'Brüche als 3/4 schreiben. Kürzen ist nicht nötig.',mixHint:'Gemischte Zahl als unechten Bruch schreiben: 7/3 statt 2 1/3.',lvInfo:['Grundaufgaben','Mehrschrittig','Prüfungsniveau'],lgsTag:'Multiple Choice, auf Türkisch',
+t:{int:'Ganze Zahlen',frac:'Brüche',eq:'Gleichungen',prop:'Proportionalität',pct:'Prozente',ang:'Winkel',lgs:'LGS-Stil',mix:'Gemischt'}}};
+const LESSONS={
+tr:{int:['Aynı işaretli sayılar toplanır, işaret korunur. Farklı işaretlilerde büyükten küçük çıkarılır, büyüğün işareti alınır. Çarpma ve bölmede: aynı işaret +, farklı işaret −.','(−7) + 3 = −4 · (−4) × (−5) = 20'],
+frac:['Toplarken ve çıkarırken paydalar eşitlenir. Çarparken pay ile pay, payda ile payda çarpılır. Bölerken ikinci kesir ters çevrilip çarpılır.','1/2 + 1/3 = 3/6 + 2/6 = 5/6'],
+eq:['Bilinmeyeni yalnız bırak: her iki tarafa aynı işlemi uygula. Önce toplama/çıkarmayı, sonra çarpma/bölmeyi geri al.','3x + 5 = 20 → 3x = 15 → x = 5'],
+prop:['Doğru orantıda biri artarken diğeri aynı oranda artar (birim fiyat). Ters orantıda çarpım sabittir (işçi × gün).','4 kalem 20 TL ise 1 kalem 5 TL, 7 kalem 35 TL'],
+pct:['%p demek 100 parçada p parça demektir. Bir sayının %p\'si = sayı × p ÷ 100. İndirim için çıkar, zam için ekle.','80\'in %25\'i = 80 × 25 ÷ 100 = 20'],
+ang:['Üçgenin iç açıları toplamı 180°. Bütünler açılar 180°, tümler açılar 90°. n kenarlı çokgenin iç açıları toplamı (n − 2) × 180°.','Altıgen: (6 − 2) × 180° = 720°'],
+lgs:['Yeni nesil sorularda önce verilenleri ve isteneni ayır. Tablodaki ve metindeki sayıları işaretle, işlemi adım adım yaz, sonra şıklarla karşılaştır. Yanlış şıklar çoğu zaman sık yapılan hatalardan gelir.','Tuzak: %20 zam ve ardından %20 indirim eski fiyatı vermez: 100 → 120 → 96']},
+de:{int:['Gleiche Vorzeichen: Beträge addieren, Vorzeichen behalten. Verschiedene: Beträge subtrahieren, Vorzeichen der größeren Zahl. Beim Mal und Geteilt: gleiche Vorzeichen +, verschiedene −.','(−7) + 3 = −4 · (−4) · (−5) = 20'],
+frac:['Beim Addieren und Subtrahieren gleichnamig machen. Beim Multiplizieren Zähler mal Zähler, Nenner mal Nenner. Beim Dividieren mit dem Kehrwert multiplizieren.','1/2 + 1/3 = 3/6 + 2/6 = 5/6'],
+eq:['Die Variable allein stellen: auf beiden Seiten dasselbe rechnen. Zuerst Plus/Minus, dann Mal/Geteilt rückgängig machen.','3x + 5 = 20 → 3x = 15 → x = 5'],
+prop:['Proportional: verdoppelt sich das eine, verdoppelt sich das andere (Dreisatz). Antiproportional: das Produkt bleibt gleich (Arbeiter × Tage).','4 Stifte kosten 20 €, 1 Stift 5 €, 7 Stifte 35 €'],
+pct:['p % heißt p von 100. Prozentwert = Grundwert × p ÷ 100. Rabatt abziehen, Erhöhung addieren.','25 % von 80 = 80 × 25 ÷ 100 = 20'],
+ang:['Innenwinkelsumme im Dreieck: 180°. Nebenwinkel ergeben 180°, Ergänzungswinkel 90°. Innenwinkelsumme im n-Eck: (n − 2) · 180°.','Sechseck: (6 − 2) · 180° = 720°'],
+lgs:['Diese Aufgaben üben das Format der türkischen Schulprüfung LGS: Textaufgaben mit Tabellen und vier Antworten. Sie sind nur auf Türkisch.','Falle: +20 % und dann −20 % ergibt nicht den alten Preis: 100 → 120 → 96']}};
+const BASE=['int','frac','eq','prop','pct','ang'],STAT=[...BASE,'lgs'],TOP=[...BASE,'lgs','mix'];
+
+// helpers
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const P=a=>a[Math.floor(Math.random()*a.length)];
+const nz=(a,b)=>{let v;do v=R(a,b);while(!v);return v};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
+const red=(n,d)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);return[n/g,d/g]};
+const n=v=>String(Math.round(v*1000)/1000).replace('-',M).replace('.',',');
+const pn=v=>v<0?'('+n(v)+')':n(v);
+const fh=(a,b)=>{const s=typeof b==='number'&&a*b<0?M:'';const ab=v=>typeof v==='number'?Math.abs(v):v;return s+'<span class="fr"><span>'+ab(a)+'</span><span>'+ab(b)+'</span></span>'};
+const pf=(a,b)=>(a*b<0?'('+fh(a,b)+')':fh(a,b));
+const w=(a,b)=>L==='tr'?a:b;
+const sgn=v=>v<0?' '+M+' '+Math.abs(v):' + '+v;
+const lin=(a,b,x='x')=>{let s=a?(a===1?'':a===-1?M:n(a))+x:'';if(b)s+=s?sgn(b):n(b);return s||'0'};
+const Q={add:(x,y)=>red(x[0]*y[1]+y[0]*x[1],x[1]*y[1]),sub:(x,y)=>red(x[0]*y[1]-y[0]*x[1],x[1]*y[1]),mul:(x,y)=>red(x[0]*y[0],x[1]*y[1]),div:(x,y)=>red(x[0]*y[1],x[1]*y[0])};
+const fq=x=>x[1]===1?n(x[0]):fh(x[0],x[1]);
+const pq=x=>x[0]<0?'('+fq(x)+')':fq(x);
+const rf=D=>{const d=P(D);let a;do a=R(1,d-1);while(gcd(a,d)!==1);return[a,d]};
+const mixd=(W,x)=>n(W)+'<span class="fr mx"><span>'+x[0]+'</span><span>'+x[1]+'</span></span>';
+const tbl=(h,rows)=>'<div class="scroll"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const big=v=>v.toLocaleString(L==='tr'?'tr-TR':'de-DE');
+// Turkish suffixes after numbers (80'in, 60'ın, %25'i, %50'si)
+const WD=['','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'],TD=['','on','yirmi','otuz','kırk','elli','altmış','yetmiş','seksen','doksan'];
+const lw=v=>{v=Math.abs(v);return!v?'sıfır':v%10?WD[v%10]:v%100?TD[(v/10)%10]:v%1000?'yüz':'bin'};
+const H4={a:'ı',ı:'ı',o:'u',u:'u',e:'i',i:'i',ö:'ü',ü:'ü'};
+const hv=x=>{const m=x.match(/[aıoueiöü]/g);return H4[m[m.length-1]]};
+const ev=x=>/[aıoueiöü]$/.test(x);
+const gen=v=>n(v)+"'"+(ev(lw(v))?'n':'')+hv(lw(v))+'n';
+const pos=v=>'%'+v+"'"+(ev(lw(v))?'s':'')+hv(lw(v));
+const posA=v=>pos(v)+'n'+hv(lw(v));
+// multiple choice: correct value + typical-mistake distractors, sorted like exam options
+const mc=(c,ds)=>{const s=[c],ok=d=>Number.isFinite(d)&&!s.includes(d)&&(c<0||d>0);for(let d of ds){d=Math.round(d*100)/100;if(s.length<4&&ok(d))s.push(d)}
+ const st=Math.max(1,Math.round(Math.abs(c)*.12));let k=1;while(s.length<4){const d=c+(k%2?1:-1)*Math.ceil(k/2)*st;k++;if(ok(d))s.push(d)}
+ s.sort((a,b)=>a-b);return{ch:s,ci:s.indexOf(c),a:[c,1]}};
+// parallel lines figure
+const par=(t1,t2,co)=>{const X=y=>90+140*(170-y)/160,p1=X(50),p2=X(130);
+ const a1=[p1+26,38],a2=[p2+26,118];if(co)a1[1]=76;
+ return'<svg class="fig" viewBox="0 0 340 180" role="img" aria-label="d1 ∥ d2"><line x1="10" y1="50" x2="330" y2="50"/><line x1="10" y1="130" x2="330" y2="130"/><line x1="80" y1="179" x2="240" y2="0"/>'+
+ '<text class="lb" x="14" y="42">d₁</text><text class="lb" x="14" y="122">d₂</text><text x="'+a1[0]+'" y="'+a1[1]+'">'+t1+'</text><text x="'+a2[0]+'" y="'+a2[1]+'">'+t2+'</text></svg>'};
+
+let L='tr',lvl=0,topic='int',cur=null,answered=false,retryId=null,shownN=12;
+let st={stats:{},streak:0,best:0,day:'',today:0,wrong:[]};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const t=()=>TX[L];
+
+const G={
+int(l){
+ if(l===0){const op=P(['+',M,'×','÷']);let a=nz(-15,15),b=nz(-15,15),ans;
+  if(op==='×'){a=nz(-10,10);b=nz(-10,10);ans=a*b}else if(op==='÷'){b=nz(-10,10);ans=nz(-10,10);a=b*ans}else ans=op==='+'?a+b:a-b;
+  const s=(op==='×'||op==='÷')?w(a*b>0?'Aynı işaret → sonuç +':'Farklı işaret → sonuç −',a*b>0?'Gleiche Vorzeichen → Ergebnis +':'Verschiedene Vorzeichen → Ergebnis −'):op===M?w('Çıkarma = ters işaretlisini ekleme: ','Minus = Gegenzahl addieren: ')+pn(a)+' + '+pn(-b)+' = '+n(ans):w('Mutlak değerlere ve işaretlere bak.','Achte auf Beträge und Vorzeichen.');
+  return{q:pn(a)+' '+op+' '+pn(b)+' = ?',a:[ans,1],s:[s,pn(a)+' '+op+' '+pn(b)+' = '+n(ans)]}}
+ if(l===1){const k=R(0,3);let a,b,c,q,s,ans;
+  if(k===0){a=nz(-20,20);b=nz(-9,9);c=nz(-9,9);ans=a+b*c;q=pn(a)+' + '+pn(b)+' × '+pn(c);s=[w('Önce çarpma: ','Punkt vor Strich: ')+pn(b)+' × '+pn(c)+' = '+n(b*c),pn(a)+' + '+pn(b*c)+' = '+n(ans)]}
+  else if(k===1){a=nz(-15,15);b=nz(-15,15);c=nz(-6,6);ans=(a-b)*c;q='('+pn(a)+' '+M+' '+pn(b)+') × '+pn(c);s=[w('Önce parantez: ','Zuerst die Klammer: ')+pn(a)+' '+M+' '+pn(b)+' = '+n(a-b),pn(a-b)+' × '+pn(c)+' = '+n(ans)]}
+  else if(k===2){c=nz(-9,9);const r=nz(-9,9);b=c*r;a=nz(-20,20);ans=a-r;q=pn(a)+' '+M+' '+pn(b)+' ÷ '+pn(c);s=[w('Önce bölme: ','Punkt vor Strich: ')+pn(b)+' ÷ '+pn(c)+' = '+n(r),pn(a)+' '+M+' '+pn(r)+' = '+n(ans)]}
+  else{a=nz(-9,9);b=nz(-9,9);c=nz(-9,9);const d=nz(-9,9);ans=a*b-c*d;q=pn(a)+' × '+pn(b)+' '+M+' '+pn(c)+' × '+pn(d);s=[pn(a)+' × '+pn(b)+' = '+n(a*b)+' · '+pn(c)+' × '+pn(d)+' = '+n(c*d),pn(a*b)+' '+M+' '+pn(c*d)+' = '+n(ans)]}
+  return{q:q+' = ?',a:[ans,1],s}}
+ const k=R(0,3);
+ if(k===0){const d=nz(-6,6),r=nz(-9,9),a=nz(-9,9),b=nz(-9,9),c=a*b-d*r,e=nz(-20,20),ans=r+e;
+  return{q:'['+pn(a)+' × '+pn(b)+' '+M+' '+pn(c)+'] ÷ '+pn(d)+' + '+pn(e)+' = ?',a:[ans,1],s:[pn(a)+' × '+pn(b)+' = '+n(a*b),n(a*b)+' '+M+' '+pn(c)+' = '+n(d*r),n(d*r)+' ÷ '+pn(d)+' = '+n(r),n(r)+' + '+pn(e)+' = '+n(ans)]}}
+ if(k===1){const t0=R(-15,-2),u=R(2,5),h=R(3,8),dn=R(8,25),ans=t0+u*h-dn;
+  return{text:1,q:w(`Bir kentte sabah sıcaklık ${n(t0)} °C idi. Sıcaklık ${h} saat boyunca her saat ${u} °C arttı. Akşam ise ${dn} °C düştü. Akşam sıcaklık kaç °C oldu?`,`Morgens waren es ${n(t0)} °C. Die Temperatur stieg ${h} Stunden lang um ${u} °C pro Stunde. Am Abend fiel sie um ${dn} °C. Wie warm war es am Abend?`),
+   a:[ans,1],unit:'°C',s:[n(t0)+' + '+h+' × '+u+' = '+n(t0+u*h)+' °C',n(t0+u*h)+' '+M+' '+dn+' = '+n(ans)+' °C']}}
+ if(k===2){const f0=-R(1,4),up=R(6,14),dn=R(3,12),h=3,end=f0+up-dn;
+  return{text:1,q:w(`Bir binada zemin kat 0, altındaki katlar ${M}1, ${M}2, … diye numaralandırılmış. Her kat ${h} m yüksekliğinde. Asansör ${n(f0)}. kattan ${up} kat yukarı, sonra ${dn} kat aşağı gidiyor. Asansör zemin kattan kaç metre yukarıda? (Zeminin altındaysa negatif yaz.)`,`In einem Haus ist das Erdgeschoss 0, darunter ${M}1, ${M}2, … Jedes Stockwerk ist ${h} m hoch. Der Aufzug fährt von Stock ${n(f0)} ${up} Stockwerke hoch und dann ${dn} runter. Wie viele Meter über dem Erdgeschoss ist er? (Darunter: negativ.)`),
+   a:[end*h,1],unit:'m',s:[n(f0)+' + '+up+' '+M+' '+dn+' = '+n(end)+w('. kat','. Stock'),n(end)+' × '+h+' = '+n(end*h)+' m']}}
+ const p=R(3,5),m=R(1,2),N=20;let d,y,T;do{d=R(6,18);y=N-d;T=p*d-m*y}while(y<1);
+ return{text:1,q:w(`Bir yarışmada doğru cevap +${p} puan, yanlış cevap ${M}${m} puan. Merve ${N} sorunun hepsini cevapladı ve ${n(T)} puan aldı. Merve kaç soruyu yanlış cevapladı?`,`Bei einem Quiz gibt es für richtig +${p} und für falsch ${M}${m} Punkte. Mia beantwortet alle ${N} Fragen und hat ${n(T)} Punkte. Wie viele Antworten waren falsch?`),
+  a:[y,1],s:[w('Hepsi doğru olsaydı: ','Wären alle richtig: ')+N+' × '+p+' = '+N*p,w('Her yanlış puanı ','Jede falsche Antwort kostet ')+p+' + '+m+' = '+(p+m)+w(' düşürür',' Punkte'),'('+N*p+' '+M+' '+pn(T)+') ÷ '+(p+m)+' = '+y]};
+},
+frac(l){
+ const hint=t().fracHint;
+ if(l===0){const b=P([2,3,4,5,6,8,10]),a=R(1,b-1),c=R(1,b-1),op=P(['+',M]),r=op==='+'?a+c:a-c;
+  return{q:fh(a,b)+' '+op+' '+fh(c,b)+' = ?',a:[r,b],s:[w('Paydalar eşit, payları ','Gleicher Nenner, Zähler ')+(op==='+'?w('topla','addieren'):w('çıkar','subtrahieren'))+': '+fh(r,b)],hint}}
+ const D=[2,3,4,5,6,8,9,10,12];
+ if(l===1){const k=R(0,2);
+  if(k===0){const x0=rf(D),y=rf(D),x=Math.random()<.4?[-x0[0],x0[1]]:x0,op=P(['+',M]),r=op==='+'?Q.add(x,y):Q.sub(x,y),m=x[1]*y[1]/gcd(x[1],y[1]);
+   return{q:pq(x)+' '+op+' '+fq(y)+' = ?',a:r,s:[w('Ortak payda ','Hauptnenner ')+m+': '+fh(x[0]*m/x[1],m)+' '+op+' '+fh(y[0]*m/y[1],m),'= '+fq(r)],hint}}
+  if(k===1){const W1=R(1,4),W2=R(1,3),x=rf([2,3,4,5,6]),y=rf([2,3,4,6,8]),A=[W1*x[1]+x[0],x[1]],B=[W2*y[1]+y[0],y[1]],op=P(['+',M]),r=op==='+'?Q.add(A,B):Q.sub(A,B);
+   const mx=Math.abs(r[0])>r[1]&&r[1]>1?' = '+(r[0]<0?M:'')+mixd(Math.floor(Math.abs(r[0])/r[1]),[Math.abs(r[0])%r[1],r[1]]):'';
+   return{q:mixd(W1,x)+' '+op+' '+mixd(W2,y)+' = ?',a:r,s:[w('Bileşik kesre çevir: ','In unechte Brüche: ')+fh(A[0],A[1])+' '+op+' '+fh(B[0],B[1]),'= '+fq(r)+mx],hint:t().mixHint}}
+  const x=[nz(-8,8),R(2,9)],y=[R(1,9),R(2,9)],op=P(['×','÷']),r=op==='×'?Q.mul(x,y):Q.div(x,y);
+  return{q:pf(x[0],x[1])+' '+op+' '+fh(y[0],y[1])+' = ?',a:r,s:[op==='÷'?w('İkinciyi ters çevir: ','Kehrwert: ')+pf(x[0],x[1])+' × '+fh(y[1],y[0]):w('Pay × pay, payda × payda','Zähler × Zähler, Nenner × Nenner'),'= '+fq(r)],hint}}
+ const k=R(0,2);
+ if(k===0){const x=rf(D),y=rf(D),z=rf(D),o1=P(['+',M]),o2=P(['×','÷']),i=o1==='+'?Q.add(x,y):Q.sub(x,y),r=o2==='×'?Q.mul(i,z):Q.div(i,z);
+  return{q:'('+fq(x)+' '+o1+' '+fq(y)+') '+o2+' '+fq(z)+' = ?',a:r,s:[w('Önce parantez: ','Zuerst die Klammer: ')+fq(x)+' '+o1+' '+fq(y)+' = '+fq(i),pq(i)+' '+o2+' '+fq(z)+' = '+fq(r)],hint}}
+ if(k===1){const f1=rf([3,4,5,6]),f2=rf([2,3,4,5]),T=f1[1]*f2[1]*R(2,6)*5,s1=T*f1[0]/f1[1],rm=T-s1,s2=rm*f2[0]/f2[1],K=rm-s2,cu=w('TL','€');
+  return{text:1,q:w(`Elif harçlığının ${fh(...f1)} kadarını kitaba, kalan paranın ${fh(...f2)} kadarını sinemaya harcadı. Geriye ${K} TL kaldı. Elif'in harçlığı kaç TL idi?`,`Lena gibt ${fh(...f1)} ihres Taschengeldes für ein Buch aus und vom Rest ${fh(...f2)} fürs Kino. Es bleiben ${K} €. Wie viel Taschengeld hatte sie?`),
+   a:[T,1],unit:cu,s:[w('Kitaptan sonra kalan: ','Nach dem Buch bleibt: ')+fq(Q.sub([1,1],f1)),w('Sinemadan sonra kalan: ','Nach dem Kino bleibt: ')+fq(Q.sub([1,1],f1))+' × '+fq(Q.sub([1,1],f2))+' = '+fq(Q.mul(Q.sub([1,1],f1),Q.sub([1,1],f2))),fq(Q.mul(Q.sub([1,1],f1),Q.sub([1,1],f2)))+w(' kısmı ',' entspricht ')+K+' '+cu+' → '+w('tamamı ','Ganzes ')+T+' '+cu]}}
+ let f1,f2;do{const d=P([4,6,8,10,12]);f1=red(R(1,d-2),d);f2=red(R(1,d-1),d)}while(Q.sub(f2,f1)[0]<=0);
+ const df=Q.sub(f2,f1),C=f1[1]*f2[1]/gcd(f1[1],f2[1])*R(2,12)*5,Lt=C*df[0]/df[1];
+ return{text:1,q:w(`Bir su deposunun ${fh(...f1)} kadarı dolu. Depoya ${n(Lt)} litre su eklenince deponun ${fh(...f2)} kadarı doluyor. Depo tamamen dolu iken kaç litre su alır?`,`Ein Tank ist zu ${fh(...f1)} gefüllt. Nach ${n(Lt)} Litern mehr ist er zu ${fh(...f2)} voll. Wie viele Liter passen insgesamt hinein?`),
+  a:[C,1],unit:w('litre','Liter'),s:[fq(f2)+' '+M+' '+fq(f1)+' = '+fq(df)+w(' kısmı ',' entspricht ')+n(Lt)+' L',n(Lt)+' ÷ '+fq(df)+' = '+n(C)+' L']};
+},
+eq(l){
+ const x=nz(-9,9),k=R(0,2);let q,s,a=[x,1];
+ if(l===0){if(k===0){const b=nz(-15,15);q=lin(1,b)+' = '+n(x+b);s=['x = '+n(x+b)+sgn(-b),'x = '+n(x)]}
+  else if(k===1){let c;do c=nz(-9,9);while(Math.abs(c)===1);q=lin(c,0)+' = '+n(c*x);s=['x = '+n(c*x)+' ÷ '+pn(c),'x = '+n(x)]}
+  else{const c=R(2,9),b=nz(-20,20),r=c*x+b;q=lin(c,b)+' = '+n(r);s=[lin(c,0)+' = '+n(r)+sgn(-b)+' = '+n(r-b),'x = '+n(r-b)+' ÷ '+c+' = '+n(x)]}}
+ else if(l===1){
+  if(k===0){const c=R(2,6)*P([1,-1]),b=nz(-9,9),r=c*(x+b);q=n(c)+'('+lin(1,b)+') = '+n(r);s=[w('Dağıt: ','Ausmultiplizieren: ')+lin(c,c*b)+' = '+n(r),lin(c,0)+' = '+n(r-c*b),'x = '+n(x)]}
+  else if(k===1){const c=R(2,9);let e;do e=nz(-8,8);while(e===c);const b=nz(-15,15),d=(c-e)*x+b;q=lin(c,b)+' = '+lin(e,d);s=[w('x\'leri bir tarafa topla: ','x auf eine Seite: ')+lin(c,0)+(e<0?' + ':' '+M+' ')+Math.abs(e)+'x = '+n(d)+sgn(-b),lin(c-e,0)+' = '+n(d-b),'x = '+n(x)]}
+  else{const c=R(2,6),X=c*nz(-6,6),b=nz(-10,10),r=X/c+b;q=fh('x',c)+sgn(b)+' = '+n(r);a=[X,1];s=[fh('x',c)+' = '+n(r)+sgn(-b)+' = '+n(r-b),'x = '+n(r-b)+' × '+c+' = '+n(X)]}}
+ else{const k=R(0,3);
+  if(k===0){const c=R(2,5);let e;do e=R(2,5);while(e===c);const b=nz(-6,6),d=nz(-6,6),r=c*(x+b)-e*(x-d);
+   q=c+'('+lin(1,b)+') '+M+' '+e+'('+lin(1,-d)+') = '+n(r);s=[lin(c,c*b)+' '+M+' ('+lin(e,-e*d)+') = '+n(r),lin(c-e,c*b+e*d)+' = '+n(r),lin(c-e,0)+' = '+n(r-c*b-e*d),'x = '+n(x)]}
+  else if(k===1){const b=R(2,6);let d;do d=R(2,6);while(d===b);const p=nz(-5,5),A=b*p-x,C=x-d*p;
+   q=fh(lin(1,A),b)+' = '+fh(lin(1,-C),d);s=[w('İçler dışlar çarpımı: ','Über Kreuz: ')+d+'('+lin(1,A)+') = '+b+'('+lin(1,-C)+')',lin(d,d*A)+' = '+lin(b,-b*C),lin(d-b,0)+' = '+n(-b*C-d*A),'x = '+n(x)]}
+  else if(k===2){const kid=R(4,12),r1=P([3,4]),tt=kid*(r1-2);
+   return{text:1,q:w(`Annenin yaşı kızının yaşının ${r1} katıdır. ${tt} yıl sonra annenin yaşı kızının yaşının 2 katı olacak. Kızın bugünkü yaşı kaçtır?`,`Die Mutter ist ${r1}-mal so alt wie ihre Tochter. In ${tt} Jahren ist sie doppelt so alt wie die Tochter. Wie alt ist die Tochter heute?`),
+    a:[kid,1],s:[w('Kız: x, anne: ','Tochter: x, Mutter: ')+r1+'x',r1+'x + '+tt+' = 2(x + '+tt+')',r1+'x + '+tt+' = 2x + '+2*tt,lin(r1-2,0)+' = '+tt,'x = '+kid]}}
+  else{const o=2*R(5,30)+1,S=3*o+6;
+   return{text:1,q:w(`Ardışık üç tek sayının toplamı ${S} olduğuna göre en büyük sayı kaçtır?`,`Die Summe von drei aufeinanderfolgenden ungeraden Zahlen ist ${S}. Wie heißt die größte?`),
+    a:[o+4,1],s:['x + (x + 2) + (x + 4) = '+S,'3x + 6 = '+S+' → 3x = '+(S-6)+' → x = '+o,w('En büyük: ','Größte: ')+o+' + 4 = '+(o+4)]}}}
+ return{q:q+' &nbsp;→&nbsp; x = ?',a,s};
+},
+prop(l){
+ const cu=w('TL','€');
+ if(l===0){if(Math.random()<.5){const u=R(2,15),a=R(2,8);let b;do b=R(2,12);while(b===a);const it=P(w(['defter','kalem','simit','bilet'],['Hefte','Stifte','Brezeln','Tickets']));
+  return{text:1,q:w(a+' '+it+' '+a*u+' TL ise '+b+' '+it+' kaç TL?',a+' '+it+' kosten '+a*u+' €. Wie viel kosten '+b+' '+it+'?'),a:[b*u,1],unit:cu,s:[a*u+' ÷ '+a+' = '+u+' '+cu+w(' (bir tanesi)',' (für eins)'),u+' × '+b+' = '+b*u+' '+cu]}}
+  const kk=R(2,6),A=R(2,9),B=R(2,9);return{q:fh(A,B)+' = '+fh(A*kk,'x')+' &nbsp;→&nbsp; x = ?',a:[B*kk,1],s:[A*kk+' ÷ '+A+' = '+kk,'x = '+B+' × '+kk+' = '+B*kk]}}
+ if(l===1){const k=R(0,3);
+  if(k===0){let a,b;do{a=R(1,7);b=R(1,7)}while(a===b||gcd(a,b)>1);const m=R(3,15),T=(a+b)*m;
+   return{text:1,q:w(`${T} bilye Ali ile Can arasında ${a} : ${b} oranında paylaştırılıyor. Can kaç bilye alır?`,`${T} Murmeln werden im Verhältnis ${a} : ${b} zwischen Ali und Ben aufgeteilt. Wie viele bekommt Ben?`),a:[b*m,1],
+    s:[w('Toplam pay: ','Teile insgesamt: ')+a+' + '+b+' = '+(a+b),w('1 pay: ','1 Teil: ')+T+' ÷ '+(a+b)+' = '+m,b+' × '+m+' = '+b*m]}}
+  if(k===1){let W,d,W2;do{W=R(2,12);d=R(2,15);W2=P([2,3,4,5,6,8,10,12])}while(W2===W||(W*d)%W2);
+   return{text:1,q:w(`${W} işçi bir işi ${d} günde bitiriyor. Aynı hızla çalışan ${W2} işçi bu işi kaç günde bitirir?`,`${W} Arbeiter brauchen ${d} Tage für eine Arbeit. Wie viele Tage brauchen ${W2} Arbeiter?`),a:[W*d/W2,1],unit:w('gün','Tage'),
+    s:[w('Ters orantı, çarpım sabit: ','Antiproportional, Produkt bleibt: ')+W+' × '+d+' = '+W*d,W*d+' ÷ '+W2+' = '+W*d/W2]}}
+  if(k===2){const S=P([50000,100000,200000,250000,500000]);let c;do c=R(2,16);while((c*S)%100000);const km=c*S/100000;
+   return{text:1,q:w(`1 : ${big(S)} ölçekli bir haritada iki şehir arası ${c} cm'dir. Gerçek uzaklık kaç km'dir?`,`Auf einer Karte im Maßstab 1 : ${big(S)} sind zwei Städte ${c} cm entfernt. Wie viele km sind es in Wirklichkeit?`),a:[km,1],unit:'km',
+    s:[c+' × '+big(S)+' = '+big(c*S)+' cm','= '+big(c*S/100)+' m = '+km+' km']}}
+  const kk=R(2,9),A=R(2,12),mm=R(2,7),B=A*mm,C=A*kk;
+  return{q:fh(A,B)+' = '+fh(C,'x')+' &nbsp;→&nbsp; x = ?',a:[C*mm,1],s:[C+' ÷ '+A+' = '+kk,'x = '+B+' × '+kk+' = '+C*mm]}}
+ const k=R(0,3);
+ if(k===0){const tr=P([[1,2,3],[2,3,4],[1,3,5],[2,3,5],[1,4,5],[3,4,5],[2,5,8],[4,5,6]]),m=R(4,20),T=(tr[0]+tr[1]+tr[2])*m;
+  return{text:1,q:w(`${T} TL; Ada, Berk ve Cem arasında ${tr.join(' : ')} oranında paylaştırılıyor. En çok para alan, en az alandan kaç TL fazla alır?`,`${T} € werden im Verhältnis ${tr.join(' : ')} an Ada, Ben und Cem verteilt. Wie viel € mehr bekommt der mit dem größten Anteil als der mit dem kleinsten?`),
+   a:[(tr[2]-tr[0])*m,1],unit:cu,s:[w('Toplam pay: ','Teile: ')+tr.join(' + ')+' = '+(T/m),w('1 pay: ','1 Teil: ')+T+' ÷ '+T/m+' = '+m+' '+cu,'('+tr[2]+' '+M+' '+tr[0]+') × '+m+' = '+(tr[2]-tr[0])*m+' '+cu]}}
+ if(k===1){let W,D,d0,Lv,r;do{W=P([6,8,10,12,15,16,18,20,24]);D=R(8,20);d0=R(2,D-3);Lv=R(1,Math.floor(W/2));r=W*(D-d0)/(W-Lv)}while(!Number.isInteger(r));
+  return{text:1,q:w(`${W} işçi bir işi ${D} günde bitirecekti. ${d0} gün çalıştıktan sonra ${Lv} işçi işten ayrıldı. Kalan işçiler aynı hızla çalışırsa kalan iş kaç günde biter?`,`${W} Arbeiter sollten eine Arbeit in ${D} Tagen schaffen. Nach ${d0} Tagen gehen ${Lv} Arbeiter. Wie viele Tage brauchen die übrigen für den Rest?`),
+   a:[r,1],unit:w('gün','Tage'),s:[w('Kalan iş: ','Rest: ')+W+w(' işçi × ',' Arbeiter × ')+(D-d0)+w(' gün',' Tage')+' = '+W*(D-d0)+w(' işçi-gün',' Arbeitertage'),w('Kalan işçi: ','Übrige Arbeiter: ')+W+' '+M+' '+Lv+' = '+(W-Lv),W*(D-d0)+' ÷ '+(W-Lv)+' = '+r]}}
+ if(k===2){const pr=P([[3,6,2],[4,12,3],[6,12,4],[10,15,6],[12,24,8],[20,30,12],[6,6,3],[12,6,4]]);
+  return{text:1,q:w(`Bir havuzu A musluğu tek başına ${pr[0]} saatte, B musluğu tek başına ${pr[1]} saatte dolduruyor. İki musluk birlikte açılırsa boş havuz kaç saatte dolar?`,`Hahn A füllt ein Becken allein in ${pr[0]} Stunden, Hahn B in ${pr[1]} Stunden. Wie lange dauert es mit beiden zusammen?`),
+   a:[pr[2],1],unit:w('saat','Stunden'),s:[w('1 saatte: ','In 1 Stunde: ')+fh(1,pr[0])+' + '+fh(1,pr[1])+' = '+fq(Q.add([1,pr[0]],[1,pr[1]])),w('Süre: ','Zeit: ')+'1 ÷ '+fq(Q.add([1,pr[0]],[1,pr[1]]))+' = '+pr[2]]}}
+ let v,h,d,v1,t1,t2,v2;do{v=P([60,72,80,90,100,120]);h=R(3,6);d=v*h;v1=P([40,50,60,70]);t1=R(1,h-1);t2=R(1,4);v2=(d-v1*t1)/t2}while(d-v1*t1<=0||!Number.isInteger(v2)||v2>130||v2<40);
+ return{text:1,q:w(`Bir otobüs A kentinden B kentine saatte ${v} km hızla ${h} saatte gidiyor. Dönüşte ilk ${t1} saat saatte ${v1} km hızla gidiyor. Kalan yolu ${t2} saatte bitirmek için saatte kaç km hızla gitmelidir?`,`Ein Bus fährt mit ${v} km/h in ${h} Stunden von A nach B. Zurück fährt er die ersten ${t1} Stunden mit ${v1} km/h. Wie schnell muss er fahren, um den Rest in ${t2} Stunden zu schaffen?`),
+  a:[v2,1],unit:w('km/sa','km/h'),s:[w('Yol: ','Strecke: ')+v+' × '+h+' = '+d+' km',w('İlk kısım: ','Erster Teil: ')+v1+' × '+t1+' = '+v1*t1+' km',w('Kalan: ','Rest: ')+(d-v1*t1)+' km',(d-v1*t1)+' ÷ '+t2+' = '+v2]};
+},
+pct(l){
+ const cu=w('TL','€'),of=(b,p)=>w(gen(b)+' '+pos(p),p+' % von '+b);
+ if(l===0){const p=P([10,20,25,50,75]),b=P([20,40,60,80,100,120,200,400]),v=b*p/100;
+  return{q:of(b,p)+' = ?',a:[v,1],s:[b+' × '+p+' ÷ 100 = '+n(v)]}}
+ if(l===1){const k=R(0,3);let p,b;do{p=R(1,19)*5;b=R(2,40)*10}while((b*p)%100);const v=b*p/100;
+  if(k===0)return{q:of(b,p)+' = ?',a:[v,1],s:[b+' × '+p+' ÷ 100 = '+v]};
+  if(k===1)return{text:1,q:w(`${v}, ${b} sayısının yüzde kaçıdır?`,`${v} sind wie viel Prozent von ${b}?`),a:[p,1],unit:'%',s:[v+' ÷ '+b+' × 100 = '+p]};
+  if(k===2)return{text:1,q:w(`${pos(p)} ${v} olan sayı kaçtır?`,`${p} % einer Zahl sind ${v}. Wie heißt die Zahl?`),a:[b,1],s:[w('%1\'i: ','1 %: ')+v+' ÷ '+p+' = '+n(v/p),n(v/p)+' × 100 = '+b]};
+  let pp,bb;do{pp=P([5,10,15,20,25,30,40]);bb=R(4,60)*10}while((bb*pp)%100);const up=Math.random()<.5,ch=bb*pp/100,vv=up?bb+ch:bb-ch;
+  return{text:1,q:w(`${bb} TL'lik bir ürüne %${pp} ${up?'zam':'indirim'} yapıldı. Yeni fiyat kaç TL?`,`Ein Artikel kostet ${bb} €. Der Preis wird um ${pp} % ${up?'erhöht':'gesenkt'}. Neuer Preis?`),a:[vv,1],unit:cu,s:[bb+' × '+pp+' ÷ 100 = '+ch+' '+cu,bb+' '+(up?'+':M)+' '+ch+' = '+vv+' '+cu]}}
+ const k=R(0,3);
+ if(k===0){let P0,a,b,P1,P2;do{P0=R(2,20)*100;a=P([10,20,25,30,40,50]);b=P([10,20,25,30,40]);P1=P0*(100+a)/100;P2=P1*(100-b)/100}while(!Number.isInteger(P2));
+  return{text:1,q:w(`${P0} TL'lik bir ürüne önce %${a} zam, sonra yeni fiyat üzerinden %${b} indirim yapılıyor. Ürünün son fiyatı kaç TL?`,`Ein Artikel kostet ${P0} €. Der Preis steigt zuerst um ${a} %, dann sinkt der neue Preis um ${b} %. Endpreis?`),
+   a:[P2,1],unit:cu,s:[w('Zamlı: ','Nach Erhöhung: ')+P0+' × '+(100+a)+' ÷ 100 = '+P1+' '+cu,w('İndirimli: ','Nach Rabatt: ')+P1+' × '+(100-b)+' ÷ 100 = '+P2+' '+cu,w('Dikkat: %'+a+' zam ve %'+b+' indirim birbirini götürmez.','Achtung: Die Prozente heben sich nicht einfach auf.')]}}
+ if(k===1){let Pr,p,S;do{Pr=R(4,40)*10;p=P([10,15,20,25,30,40]);S=Pr*(100-p)/100}while(!Number.isInteger(S));
+  return{text:1,q:w(`Bir ürün %${p} indirimle ${S} TL'ye satılıyor. Ürünün indirimsiz fiyatı kaç TL?`,`Ein Artikel kostet mit ${p} % Rabatt ${S} €. Was kostete er ohne Rabatt?`),
+   a:[Pr,1],unit:cu,s:[w('Ödenen: %','Bezahlt: ')+(100-p)+w('',' %'),S+' ÷ '+(100-p)+' × 100 = '+Pr+' '+cu]}}
+ if(k===2){let A,p,B,up;do{A=P([40,50,80,120,150,200,250,400,500]);p=P([10,20,25,30,40,50,60,75]);up=Math.random()<.5;B=A*(up?100+p:100-p)/100}while(!Number.isInteger(B));
+  return{text:1,q:w(`Bir ürünün fiyatı ${A} TL'den ${B} TL'ye ${up?'çıktı':'düştü'}. Fiyat yüzde kaç ${up?'arttı':'azaldı'}?`,`Der Preis ${up?'steigt':'fällt'} von ${A} € auf ${B} €. Um wie viel Prozent?`),
+   a:[p,1],unit:'%',s:[w('Fark: ','Differenz: ')+Math.abs(B-A)+' '+cu,Math.abs(B-A)+' ÷ '+A+' × 100 = '+p]}}
+ let N,p1,p2,K;do{N=R(10,40);p1=P([40,50,60,75,80]);p2=P([20,25,50]);K=N*p1/100*p2/100}while(!Number.isInteger(N*p1/100)||!Number.isInteger(K)||!K);
+ return{text:1,q:w(`Bir sınıftaki öğrencilerin ${pos(p1)} kızdır. Kızların ${pos(p2)} gözlüklüdür. Sınıfta ${K} gözlüklü kız varsa sınıfta kaç öğrenci vardır?`,`${p1} % der Klasse sind Mädchen, davon tragen ${p2} % eine Brille. Das sind ${K} Mädchen. Wie viele Kinder hat die Klasse?`),
+  a:[N,1],s:[w('Gözlüklü kızlar: ','Mädchen mit Brille: ')+K+' = '+w('kızların %'+p2,p2+' % der Mädchen')+' → '+w('kız sayısı ','Mädchen: ')+K+' × 100 ÷ '+p2+' = '+N*p1/100,N*p1/100+' = '+w('sınıfın %'+p1,p1+' % der Klasse')+' → '+N*p1/100+' × 100 ÷ '+p1+' = '+N]};
+},
+ang(l){
+ if(l===0){const k=R(0,3);
+  if(k===0){const a=R(20,100),b=R(20,150-a),c=180-a-b;return{text:1,q:w(`Bir üçgenin iki açısı ${a}° ve ${b}°. Üçüncü açı kaç derece?`,`Ein Dreieck hat die Winkel ${a}° und ${b}°. Wie groß ist der dritte Winkel?`),a:[c,1],unit:'°',s:['180° '+M+' '+a+'° '+M+' '+b+'° = '+c+'°']}}
+  const a=k===2?R(10,80):R(15,165);
+  const q=[0,w(`${a}° olan bir açının bütünleri kaç derecedir?`,`Wie groß ist der Nebenwinkel von ${a}°?`),w(`${a}° olan bir açının tümleri kaç derecedir?`,`Welcher Winkel ergänzt ${a}° zu 90°?`),w(`İki doğru kesişiyor. Açılardan biri ${a}°. Ters açısı kaç derecedir?`,`Zwei Geraden schneiden sich. Ein Winkel ist ${a}°. Wie groß ist der Scheitelwinkel?`)][k];
+  const v=k===1?180-a:k===2?90-a:a;
+  return{text:1,q,a:[v,1],unit:'°',s:[k===3?w('Ters açılar eşittir: ','Scheitelwinkel sind gleich: ')+a+'°':(k===1?'180°':'90°')+' '+M+' '+a+'° = '+v+'°']}}
+ if(l===1){const k=R(0,3);
+  if(k===0){let x,a,b,c,d;do{x=R(10,30);a=R(1,4);c=R(1,4);b=nz(-20,20);d=180-(a+c)*x-b}while(d<-40||d>60||a*x+b<=0||c*x+d<=0);
+   return{text:1,q:w(`Bütünler iki açıdan biri (${lin(a,b)})°, diğeri (${lin(c,d)})°. x kaçtır?`,`Zwei Nebenwinkel sind (${lin(a,b)})° und (${lin(c,d)})°. Wie groß ist x?`),a:[x,1],s:['('+lin(a,b)+') + ('+lin(c,d)+') = 180',lin(a+c,b+d)+' = 180',lin(a+c,0)+' = '+(180-b-d),'x = '+x]}}
+  if(k===1){const tr=P([[1,2,3],[2,3,4],[1,3,5],[2,3,5],[1,4,5],[3,4,5],[2,5,8],[4,5,6],[1,1,2],[2,2,5]]),S=tr[0]+tr[1]+tr[2],u=180/S;
+   return{text:1,q:w(`Bir üçgenin iç açıları ${tr.join(' : ')} oranındadır. En büyük açı kaç derecedir?`,`Die Innenwinkel eines Dreiecks stehen im Verhältnis ${tr.join(' : ')}. Wie groß ist der größte Winkel?`),a:[tr[2]*u,1],unit:'°',s:[w('Toplam pay: ','Teile: ')+S,w('1 pay: ','1 Teil: ')+'180° ÷ '+S+' = '+u+'°',tr[2]+' × '+u+'° = '+tr[2]*u+'°']}}
+  if(k===2){const A=R(30,80),B=R(30,80),E=A+B;
+   return{text:1,q:w(`Bir ABC üçgeninde A açısı ${A}°'dir. C köşesindeki dış açı ${E}° ise B açısı kaç derecedir?`,`Im Dreieck ABC ist der Winkel bei A ${A}°. Der Außenwinkel bei C ist ${E}°. Wie groß ist der Winkel bei B?`),a:[B,1],unit:'°',s:[w('Dış açı, komşu olmayan iki iç açının toplamıdır.','Ein Außenwinkel ist die Summe der zwei nicht anliegenden Innenwinkel.'),E+'° '+M+' '+A+'° = '+B+'°']}}
+  const nn=P([5,6,7,8,9,10,12]),sum=(nn-2)*180;
+  return{text:1,q:w(`${nn} kenarlı bir çokgenin iç açıları toplamı kaç derecedir?`,`Wie groß ist die Innenwinkelsumme eines ${nn}-Ecks?`),a:[sum,1],unit:'°',s:['('+nn+' '+M+' 2) × 180° = '+sum+'°']}}
+ const k=R(0,3);
+ if(k===0){const nn=P([5,6,8,9,10,12,15,18,20]),I=180-360/nn;
+  return{text:1,q:w(`Bir iç açısı ${I}° olan düzgün çokgen kaç kenarlıdır?`,`Ein regelmäßiges Vieleck hat Innenwinkel von ${I}°. Wie viele Ecken hat es?`),a:[nn,1],s:[w('Dış açı: ','Außenwinkel: ')+'180° '+M+' '+I+'° = '+(180-I)+'°',w('Kenar sayısı: ','Ecken: ')+'360° ÷ '+(180-I)+'° = '+nn]}}
+ if(k===1){const nn=R(5,14),dg=nn*(nn-3)/2;
+  return{text:1,q:w(`${nn} kenarlı bir çokgenin toplam köşegen sayısı kaçtır?`,`Wie viele Diagonalen hat ein ${nn}-Eck?`),a:[dg,1],s:[w('Bir köşeden: ','Von einer Ecke: ')+nn+' '+M+' 3 = '+(nn-3),nn+' × '+(nn-3)+' ÷ 2 = '+dg]}}
+ if(k===2){const co=Math.random()<.5;let x,a,b,c,d;
+  if(!co){do{x=R(10,30);a=R(2,6);c=R(2,6);b=nz(-30,30);d=a*x+b-c*x}while(a===c||a*x+b<25||a*x+b>155);
+   return{text:1,q:par('('+lin(a,b)+')°','('+lin(c,d)+')°',0)+w(`d₁ ∥ d₂ ve şekildeki açılar yöndeş açılardır. Bu açılardan birinin ölçüsü kaç derecedir?`,`d₁ ∥ d₂. Die markierten Winkel sind Stufenwinkel. Wie groß ist einer dieser Winkel?`),a:[a*x+b,1],unit:'°',
+    s:[w('Yöndeş açılar eşittir: ','Stufenwinkel sind gleich: ')+lin(a,b)+' = '+lin(c,d),lin(a-c,0)+' = '+(d-b)+' → x = '+x,lin(a,b)+' = '+a+' × '+x+sgn(b)+' = '+(a*x+b)+'°']}}
+  do{x=R(10,30);a=R(1,5);c=R(1,5);b=nz(-20,20);d=180-(a+c)*x-b}while(d<-40||d>60||a*x+b<=10||c*x+d<=10);
+  return{text:1,q:par('('+lin(a,b)+')°','('+lin(c,d)+')°',1)+w(`d₁ ∥ d₂ ve şekildeki açılar kesenin aynı tarafındaki iç açılardır (karşı durumlu). x kaçtır?`,`d₁ ∥ d₂. Die markierten Winkel sind Nachbarwinkel (Ergänzungswinkel) an der Querlinie. Wie groß ist x?`),a:[x,1],
+   s:[w('Karşı durumlu açılar toplamı 180°: ','Ergänzungswinkel ergeben 180°: ')+'('+lin(a,b)+') + ('+lin(c,d)+') = 180',lin(a+c,0)+' = '+(180-b-d),'x = '+x]}}
+ const T=2*R(10,70),B=(180-T)/2;
+ return{text:1,q:w(`|AB| = |AC| olan ikizkenar ABC üçgeninde A açısı ${T}°'dir. B köşesindeki dış açı kaç derecedir?`,`Im gleichschenkligen Dreieck ABC mit |AB| = |AC| ist der Winkel bei A ${T}°. Wie groß ist der Außenwinkel bei B?`),a:[180-B,1],unit:'°',
+  s:[w('Taban açıları eşit: ','Basiswinkel gleich: ')+'(180° '+M+' '+T+'°) ÷ 2 = '+B+'°',w('Dış açı: ','Außenwinkel: ')+'180° '+M+' '+B+'° = '+(180-B)+'°']};
+},
+lgs(){
+ const tp=R(0,9);
+ if(tp===0){const a=R(2,5)*5,b=a+R(1,3)*5,x=R(3,8),F=(b-a)*x,H=x+R(2,5);
+  const intro='<p>İki dükkândaki bisiklet kiralama ücretleri tabloda verilmiştir.</p>'+tbl(['Dükkân','Sabit ücret','Saatlik ücret'],[['A',F+' TL',a+' TL'],['B','0 TL',b+' TL']]);
+  if(Math.random()<.5)return{q:intro+'<p>Kaç saatlik kiralamada iki dükkâna ödenecek ücret eşit olur?</p>',...mc(x,[x-1,x+1,Math.round(F/a)]),unit:'saat',s:['A: '+F+' + '+a+'x · B: '+b+'x',F+' + '+a+'x = '+b+'x',(b-a)+'x = '+F,'x = '+x+' saat']};
+  const sv=(b-a)*H-F;return{q:intro+`<p>Ece bisikleti ${H} saat kiralayacaktır. Daha uygun dükkânı seçerse diğerine göre kaç TL daha az öder?</p>`,...mc(sv,[(b-a)*H,F,sv+2*F,b*H-F]),unit:'TL',
+   s:['A: '+F+' + '+a+' × '+H+' = '+(F+a*H)+' TL','B: '+b+' × '+H+' = '+b*H+' TL',b*H+' '+M+' '+(F+a*H)+' = '+sv+' TL']}}
+ if(tp===1){const d=R(3,8)*5,k=R(2,6)*4,g=R(2,6),nd=P([3,6,9]),nk=R(2,5),ng=R(2,4),pd=nd/3*2,D=d*pd,K=k*nk*3/4,Gs=g*ng,T=D+K+Gs;
+  return{q:'<p>Bir kırtasiyedeki ürünlerin fiyatları ve kampanyaları tabloda verilmiştir.</p>'+tbl(['Ürün','Birim fiyat','Kampanya'],[['Defter',d+' TL','3 al 2 öde'],['Kalem',k+' TL','%25 indirim'],['Silgi',g+' TL','Yok']])+`<p>Zeynep ${nd} defter, ${nk} kalem ve ${ng} silgi alıyor. Kampanyalar uygulandığında Zeynep kaç TL öder?</p>`,
+   ...mc(T,[d*nd+k*nk+Gs,d*nd+K+Gs,D+k*nk+Gs]),unit:'TL',s:['Defter: her 3 defterden 2’si ödenir → '+pd+' × '+d+' = '+D+' TL','Kalem: '+nk+' × '+k+' = '+k*nk+' TL, %25 indirimle '+K+' TL','Silgi: '+ng+' × '+g+' = '+Gs+' TL','Toplam: '+D+' + '+K+' + '+Gs+' = '+T+' TL']}}
+ if(tp===2){const f1=rf([3,4,5]),f2=rf([2,3,4]),A=f1[1]*f2[1]*R(2,8)*2,s1=A*f1[0]/f1[1],rm=A-s1,s2=rm*f2[0]/f2[1],K=rm-s2;
+  return{q:`<p>Bir bahçenin ${fh(...f1)} kadarına domates, kalan kısmın ${fh(...f2)} kadarına biber ekiliyor. Geriye kalan ${K} m²'lik alana çiçek ekiliyor.</p><p>Biber ekilen alan kaç m²'dir?</p>`,
+   ...mc(s2,[s1,K,A*f2[0]/f2[1],A]),unit:'m²',s:['Çiçek alanı, domatesten kalan alanın '+fq(Q.sub([1,1],f2))+' kadarıdır.','Kalan alan: '+K+' ÷ '+fq(Q.sub([1,1],f2))+' = '+rm+' m²','Biber: '+rm+' '+M+' '+K+' = '+s2+' m²']}}
+ if(tp===3){let rows,df,mx;do{rows=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma'].map(g=>{const lo=R(-12,3);return[g,lo,lo+R(4,14)]});df=rows.map(r=>r[2]-r[1]);mx=Math.max(...df)}while(df.filter(x=>x===mx).length>1);
+  const hi=Math.max(...rows.map(r=>r[2])),lo=Math.min(...rows.map(r=>r[1])),tb='<p>Bir kentte bir haftanın beş gününde ölçülen en düşük ve en yüksek sıcaklıklar tabloda verilmiştir.</p>'+tbl(['Gün','En düşük (°C)','En yüksek (°C)'],rows.map(r=>[r[0],n(r[1]),n(r[2])]));
+  if(Math.random()<.5){const dy=rows[df.indexOf(mx)];return{q:tb+'<p>Günlük sıcaklık farkı en fazla olan gündeki fark kaç °C’dir?</p>',...mc(mx,[Math.max(...rows.map(r=>Math.abs(r[2]+r[1]))),hi-lo,Math.min(...df)]),unit:'°C',s:['Fark = en yüksek '+M+' en düşük','En büyük fark: '+dy[0]+': '+n(dy[2])+' '+M+' '+pn(dy[1])+' = '+mx+' °C']}}
+  return{q:tb+'<p>Bu beş gün boyunca ölçülen en yüksek sıcaklık ile en düşük sıcaklık arasındaki fark kaç °C’dir?</p>',...mc(hi-lo,[hi+lo,Math.abs(hi+lo),mx,hi-lo+2]),unit:'°C',s:['En yüksek: '+n(hi)+' °C, en düşük: '+n(lo)+' °C',n(hi)+' '+M+' '+pn(lo)+' = '+(hi-lo)+' °C']}}
+ if(tp===4){const p=P([10,20,25]),k=R(2,4),pd=R(8,30),tot=100*k/p,N=pd*tot,rm=tot-k;
+  return{q:`<p>Arda ${N} sayfalık bir kitabı her gün eşit sayıda sayfa okuyarak bitirmeyi planlıyor. İlk ${k} günün sonunda kitabın ${posA(p)} okumuş oluyor.</p><p>Aynı hızla okumaya devam ederse kitabı bitirmesi için kaç gün daha gerekir?</p>`,
+   ...mc(rm,[tot,rm+1,rm-1,pd]),unit:'gün',s:['Okunan: '+N+' × '+p+' ÷ 100 = '+N*p/100+' sayfa','Günde: '+N*p/100+' ÷ '+k+' = '+pd+' sayfa','Toplam süre: '+N+' ÷ '+pd+' = '+tot+' gün','Kalan: '+tot+' '+M+' '+k+' = '+rm+' gün']}}
+ if(tp===5){const b=R(1,4),u=R(4,12),dn=R(2,u+b-1),h=3,tot=(u+b+dn)*h;
+  return{q:`<p>Bir binada zemin kat 0, zeminin altındaki katlar ${M}1, ${M}2, … şeklinde numaralandırılmıştır. Her katın yüksekliği ${h} m'dir.</p><p>Bir asansör ${M}${b}. kattan ${u}. kata çıkıyor, ardından ${dn} kat iniyor. Asansör toplam kaç metre yol almıştır?</p>`,
+   ...mc(tot,[(u-b+dn)*h,(u-dn+b)*h,(u+b)*h]),unit:'m',s:['Çıkış: '+M+b+'. kattan '+u+'. kata '+u+' '+M+' ('+M+b+') = '+(u+b)+' kat','İniş: '+dn+' kat','Toplam: ('+(u+b)+' + '+dn+') × '+h+' = '+tot+' m']}}
+ if(tp===6){let a,b,c,S,T,part;do{a=R(1,3);b=R(3,7);c=R(1,2);S=a+b+c;T=P([1,1.5,2,2.5,3]);part=T*1000/S}while(!Number.isInteger(part));
+  return{q:`<p>Bir limonata tarifinde ${a} ölçü limon suyu, ${b} ölçü su ve ${c} ölçü şeker şurubu karıştırılıyor.</p><p>Bu tarifle ${n(T)} litre limonata yapmak için kaç mL limon suyu gerekir? (1 L = 1000 mL)</p>`,
+   ...mc(a*part,[b*part,Math.round(T*1000*a/(a+b)),part,c*part]),unit:'mL',s:['Toplam ölçü: '+a+' + '+b+' + '+c+' = '+S,'1 ölçü: '+big(T*1000)+' ÷ '+S+' = '+part+' mL','Limon suyu: '+a+' × '+part+' = '+a*part+' mL']}}
+ if(tp===7){const a=R(3,8),d=R(2,6),rule=d+'n'+(a-d?sgn(a-d):''),tb=tbl(['Adım','1','2','3','4'],[['Kibrit sayısı',a,a+d,a+2*d,a+3*d]]);
+  if(Math.random()<.5){const N=R(15,40),v=a+(N-1)*d;return{q:'<p>Kibrit çöpleriyle oluşturulan bir örüntünün ilk dört adımındaki kibrit sayıları tabloda verilmiştir.</p>'+tb+`<p>Bu örüntünün ${N}. adımında kaç kibrit çöpü kullanılır?</p>`,...mc(v,[a+N*d,N*d,a*N,v-d]),s:['Her adımda '+d+' artıyor → kural: '+rule,d+' × '+N+sgn(a-d)+' = '+v]}}
+  const m=R(12,40),V=a+(m-1)*d;return{q:'<p>Kibrit çöpleriyle oluşturulan bir örüntünün ilk dört adımındaki kibrit sayıları tabloda verilmiştir.</p>'+tb+`<p>Bu örüntünün kaçıncı adımında ${V} kibrit çöpü kullanılır?</p>`,...mc(m,[m-1,m+1,Math.round(V/d)]),s:['Kural: '+rule,rule+' = '+V+' → '+d+'n = '+(V-a+d),'n = '+m]}}
+ if(tp===8){const Pp=R(4,15)*20;let a,b;do{a=P([20,25,30,35,40]);b=P([40,50,60,70])}while(2*(100-a)===200-b);const A=Pp*(100-a)/50,B=Pp*(200-b)/100,df=Math.abs(A-B);
+  return{q:'<p>Fiyatı '+Pp+' TL olan bir ayakkabı için iki mağazanın kampanyası tabloda verilmiştir.</p>'+tbl(['Mağaza','Kampanya'],[['A','Tüm ürünlerde %'+a+' indirim'],['B','İkinci ürüne %'+b+' indirim']])+'<p>Bu ayakkabıdan 2 tane almak isteyen biri ucuz olan mağazayı seçerse diğerine göre kaç TL tasarruf eder?</p>',
+   ...mc(df,[A,B,Pp*Math.abs(a-b)/100,Math.abs(2*Pp*a/100-Pp*b/100)+20]),unit:'TL',s:['A: 2 × '+Pp+' × '+(100-a)+' ÷ 100 = '+A+' TL','B: '+Pp+' + '+Pp+' × '+(100-b)+' ÷ 100 = '+B+' TL','Fark: '+df+' TL ('+(A<B?'A':'B')+' daha ucuz)']}}
+ const S=P([100000,200000,250000,500000]);let c,km,v,mn;do{c=R(4,20);km=c*S/100000;v=P([40,60,80,90,120]);mn=km*60/v}while(!Number.isInteger(km)||!Number.isInteger(mn)||mn<20||mn>300);
+ return{q:`<p>1 : ${big(S)} ölçekli bir haritada iki kasaba arasındaki uzaklık ${c} cm'dir.</p><p>Saatte ${v} km hızla giden bir araç bu yolu kaç dakikada alır?</p>`,...mc(mn,[km,mn/2,mn*2,Math.round(km/v*100)]),unit:'dakika',
+  s:['Gerçek uzaklık: '+c+' × '+big(S)+' cm = '+km+' km','Süre: '+km+' ÷ '+v+' saat = '+km+' × 60 ÷ '+v+' = '+mn+' dakika']};
+}};
+
+function parse(v){
+ v=v.replace(/[−–]/g,'-').replace(',','.').replace(/[^\d\/\-.\s]/g,'').trim();
+ if(!v)return null;
+ let m=v.match(/^(-?)(\d+)\s+(\d+)\/(\d+)$/);
+ if(m){const d=+m[4];if(!d)return false;return[(m[1]?-1:1)*(+m[2]*d+ +m[3]),d]}
+ v=v.replace(/\s/g,'');
+ m=v.match(/^(-?)(\d+)\/(-?)(\d+)$/);
+ if(m){const d=+m[4];if(!d)return false;return[(m[1]?-1:1)*(m[3]?-1:1)*+m[2],d]}
+ m=v.match(/^-?\d+(\.\d+)?$/);
+ if(m){const dec=(v.split('.')[1]||'').length;const d=10**dec;return[Math.round(+v*d),d]}
+ return false;
+}
+
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem('mathe7-v1',JSON.stringify({L,lvl,topic,st}))}catch(e){}}
+function load(o){if(!o)try{o=JSON.parse(localStorage.getItem('mathe7-v1'))}catch(e){}
+ if(o){L=o.L||L;lvl=o.lvl??lvl;topic=TOP.includes(o.topic)?o.topic:topic;if(o.st)st=Object.assign(st,o.st);if(!Array.isArray(st.wrong))st.wrong=[]}
+ if(st.day!==today()){st.day=today();st.today=0}}
+
+const LET='ABCD';
+const Uu=(v,u)=>u==='%'&&L==='tr'?'%'+n(v):n(v)+(u?' '+u:''),U=v=>Uu(v,cur.unit);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const right=c=>{if(c.ch)return LET[c.ci]+') '+Uu(c.ch[c.ci],c.unit);const [x,y]=red(c.a[0],c.a[1]);return y===1?Uu(x,c.unit):x<0?M+Math.abs(x)+'/'+y:x+'/'+y+(c.unit?' '+c.unit:'')};
+function newQ(){
+ const tp=topic==='mix'?P(BASE):topic;
+ retryId=null;show(Object.assign({tp,lv:lvl},G[tp](lvl)));
+}
+function show(c){
+ cur=c;answered=false;const tp=c.tp;
+ const q=$('q');q.className=cur.text||cur.ch?'text':'';q.innerHTML=cur.q;q.classList.remove('pop');
+ $('tag').textContent=(retryId?t().retryTag+' · ':'')+(tp==='lgs'?t().t.lgs+' · '+t().lgsTag:t().t[tp]+' · '+t().lv[c.lv??lvl]);
+ $('lv').hidden=topic==='lgs';
+ const mcq=!!cur.ch;$('form').hidden=mcq;$('pad').hidden=mcq;
+ $('ch').innerHTML=mcq?cur.ch.map((c,i)=>'<button type="button" data-i="'+i+'"><b>'+LET[i]+')</b> '+U(c)+'</button>').join(''):'';
+ $('unit').textContent=cur.unit||'';
+ const a=$('a');a.value='';a.className='';
+ $('fb').className='';$('fb').innerHTML='';
+ $('go').textContent=t().check;
+}
+function feedback(ok,extra){
+ const fb=$('fb'),tx=t();
+ fb.className='show '+(ok?'ok':'no');
+ fb.innerHTML='<h3>'+(ok?P(tx.ok):tx.no)+'</h3>'+(extra?'<p>'+extra+'</p>':'')+'<div class="steps">'+cur.s.map(x=>'<div>'+x+'</div>').join('')+'</div>'+
+  (cur.ch?'<div class="row2"><button class="go" id="nx" type="button">'+tx.next+'</button></div>':'');
+ if(cur.ch)$('nx').onclick=()=>newQ();
+}
+function record(ok,given){
+ answered=true;if(ok)$('q').classList.add('pop');
+ if(retryId){const e=st.wrong.find(x=>x.id===retryId);if(e){e.tries=(e.tries||0)+1;if(ok&&!e.fixed)e.fixed=Date.now()}}
+ else{const s=st.stats[cur.tp]||(st.stats[cur.tp]={c:0,t:0});
+  s.t++;if(ok){s.c++;st.streak++;st.today++;st.best=Math.max(st.best,st.streak)}else{st.streak=0;
+   const {tp,lv,q,a,ch,ci,unit,s:steps,text,hint}=cur;
+   st.wrong.unshift({id:Date.now().toString(36)+R(100,999),at:Date.now(),given:String(given).slice(0,40),cur:{tp,lv,q,a,ch,ci,unit,s:steps,text,hint}});
+   if(st.wrong.length>150)st.wrong.length=150}}
+ save();stats();pool();
+}
+function check(){
+ const tx=t(),a=$('a');
+ if(answered){newQ();a.focus();return}
+ const v=parse(a.value);
+ if(v===null){note(tx.empty);return}
+ if(v===false){note(tx.invalid);return}
+ const ok=v[0]*cur.a[1]===cur.a[0]*v[1];
+ record(ok,a.value.trim());a.className=ok?'good':'bad';
+ const [x,y]=red(cur.a[0],cur.a[1]);
+ feedback(ok,ok?(retryId?tx.retryOk:st.streak%5===0?tx.stars(st.streak):''):tx.ansL+': <b>'+(y===1?U(x):fh(x,y)+(cur.unit?' '+cur.unit:''))+'</b>');
+ $('go').textContent=tx.next;
+}
+function choose(i){
+ if(answered)return;const ok=i===cur.ci,tx=t();record(ok,LET[i]+') '+U(cur.ch[i]));
+ [...$('ch').children].forEach((b,j)=>{b.disabled=true;if(j===cur.ci)b.className='good';else if(j===i)b.className='bad'});
+ feedback(ok,ok?(retryId?tx.retryOk:st.streak%5===0?tx.stars(st.streak):''):tx.ansL+': <b>'+LET[cur.ci]+') '+U(cur.ch[cur.ci])+'</b>');
+}
+function note(m){const fb=$('fb');fb.className='show no';fb.innerHTML='<p style="margin:0">'+m+'</p>'+(cur.hint?'<p style="margin:6px 0 0">'+cur.hint+'</p>':'')}
+
+const when=ts=>new Date(ts).toLocaleString(L==='tr'?'tr-TR':'de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const lvName=c=>c.tp==='lgs'?t().t.lgs:t().t[c.tp]+' · '+t().lv[c.lv??0];
+function pool(){
+ const tx=t(),W=st.wrong,fx=W.filter(e=>e.fixed).length;
+ $('poolInfo').textContent=tx.poolInfo(W.length,fx);
+ $('plist').innerHTML=W.length?W.slice(0,shownN).map(e=>'<article class="pe'+(e.fixed?' fx':'')+'"><div class="ph"><span>'+when(e.at)+' · '+lvName(e.cur)+'</span><em>'+(e.fixed?tx.fixed:tx.open)+'</em></div>'+
+  '<div class="pq">'+e.cur.q+'</div><p>'+tx.given+': <b class="bad">'+esc(e.given||'')+'</b></p>'+
+  '<details><summary>'+tx.sol+'</summary><p><b>'+right(e.cur)+'</b></p><div class="steps">'+e.cur.s.map(x=>'<div>'+x+'</div>').join('')+'</div></details>'+
+  '<button type="button" data-r="'+esc(e.id)+'">'+tx.retry+'</button></article>').join(''):'<p>'+tx.poolEmpty+'</p>';
+ $('more').hidden=W.length<=shownN;
+ $('wa').href='https://wa.me/?text='+encodeURIComponent(report(15));
+}
+function txt(h){const d=document.createElement('template');d.innerHTML=h;const r=d.content;
+ r.querySelectorAll('.fr').forEach(f=>f.replaceWith((f.classList.contains('mx')?' ':'')+[0,1].map(i=>{const v=f.children[i].textContent;return/\s/.test(v.trim())?'('+v+')':v}).join('/')));
+ r.querySelectorAll('svg').forEach(g=>g.replaceWith('['+t().fig+': d₁ ∥ d₂, '+[...g.querySelectorAll('text:not(.lb)')].map(x=>x.textContent).join(', ')+'] '));
+ r.querySelectorAll('td,th').forEach(c=>c.append(' | '));r.querySelectorAll('tr,p,table').forEach(x=>x.before('\n'));
+ return r.textContent.replace(/\u00a0/g,' ').replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').replace(/\| \n/g,'\n').replace(/\n+/g,'\n').trim()}
+function report(max){
+ const tx=t(),W=st.wrong,fx=W.filter(e=>e.fixed).length;
+ const head=[tx.repTitle+' ('+new Date().toLocaleString(L==='tr'?'tr-TR':'de-DE',{dateStyle:'short',timeStyle:'short'})+')',
+  tx.repToday+': '+st.today+' · '+tx.repBest+': '+st.best,
+  tx.repTopics+': '+STAT.map(k=>{const s=st.stats[k];return s&&s.t?tx.t[k]+' '+s.c+'/'+s.t:''}).filter(Boolean).join(', '),
+  tx.repPool+': '+tx.repFixed(W.length,fx)];
+ const items=W.slice(0,max).map((e,i)=>(i+1)+') '+when(e.at)+' · '+lvName(e.cur)+'\n'+tx.repQ+': '+txt(e.cur.q)+'\n'+tx.given+': '+(e.given||'')+' · '+tx.right+': '+txt(right(e.cur))+' · '+(e.fixed?tx.fixed:tx.open));
+ return head.join('\n')+'\n\n'+items.join('\n\n')+(W.length>max?'\n\n'+tx.repMore(W.length-max):'');
+}
+function retry(id){const e=st.wrong.find(x=>x.id===id);if(!e)return;retryId=id;show(JSON.parse(JSON.stringify(e.cur)));$('q').scrollIntoView({behavior:'smooth',block:'center'})}
+function stats(){
+ $('s-streak').textContent=st.streak;$('s-best').textContent=st.best;$('s-today').textContent=st.today;
+ $('bars').innerHTML=STAT.map(k=>{const s=st.stats[k]||{c:0,t:0};const p=s.t?Math.round(s.c/s.t*100):0;
+  return'<div class="bar"><span>'+t().t[k]+'</span><em>'+s.c+'/'+s.t+(s.t?(L==='tr'?' · %'+p:' · '+p+' %'):'')+'</em><i><s style="width:'+p+'%"></s></i></div>'}).join('');
+}
+function ui(){
+ const tx=t();document.documentElement.lang=L;
+ for(const k of['title','sub','prog','lesson','foot','streak','best','today'])$('t-'+k).textContent=tx[k];
+for(const k of['pool','pool2'])$('t-'+k).textContent=tx.pool;$('t-poolSub').textContent=tx.poolSub;
+ $('toPool').textContent=tx.toPool;$('copy').textContent=tx.copy;$('wa').textContent=tx.wa;$('more').textContent=tx.more;$('copied').textContent='';$('rep').hidden=true;
+ $('l-tr').setAttribute('aria-pressed',L==='tr');$('l-de').setAttribute('aria-pressed',L==='de');
+ $('a').setAttribute('aria-label',tx.ans);
+ $('topics').innerHTML=TOP.map(k=>'<button data-t="'+k+'" aria-pressed="'+(k===topic)+'">'+tx.t[k]+'</button>').join('');
+ $('lv').innerHTML=tx.lv.map((x,i)=>'<button data-l="'+i+'" aria-pressed="'+(i===lvl)+'" title="'+tx.lvInfo[i]+'">'+x+'</button>').join('');
+ $('pad').innerHTML=['7','8','9',M,'/','4','5','6',',','x','1','2','3','0','⌫'].map(k=>k==='x'?'<span></span>':'<button type="button" data-k="'+k+'" aria-label="'+(k==='⌫'?tx.del:k)+'">'+k+'</button>').join('');
+ $('cards').innerHTML=STAT.map(k=>{const l=LESSONS[L][k];return'<article><h3>'+tx.t[k]+'</h3><p>'+l[0]+'</p><div class="ex">'+l[1]+'</div><button data-p="'+k+'">'+tx.practice+'</button></article>'}).join('');
+ stats();pool();
+}
+function setLang(x){L=x;save();ui();newQ()}
+
+$('l-tr').onclick=()=>setLang('tr');$('l-de').onclick=()=>setLang('de');
+$('topics').onclick=e=>{const b=e.target.closest('button');if(!b)return;topic=b.dataset.t;save();ui();newQ()};
+$('lv').onclick=e=>{const b=e.target.closest('button');if(!b)return;lvl=+b.dataset.l;save();ui();newQ()};
+$('ch').onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.i)};
+$('cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;topic=b.dataset.p;save();ui();newQ();window.scrollTo({top:0,behavior:'smooth'})};
+$('pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=$('a');if(answered)return;const k=b.dataset.k;
+ a.value=k==='⌫'?a.value.slice(0,-1):a.value+k;a.className=''};
+$('form').onsubmit=e=>{e.preventDefault();check()};
+$('toPool').onclick=()=>$('pool').scrollIntoView({behavior:'smooth'});
+$('plist').onclick=e=>{const b=e.target.closest('button[data-r]');if(b)retry(b.dataset.r)};
+$('more').onclick=()=>{shownN+=12;pool()};
+$('copy').onclick=()=>{const r=report(40),c=$('copied'),ta=$('rep');ta.value=r;
+ const fail=()=>{c.textContent=t().copyFail;ta.hidden=false;ta.focus();ta.select()};
+ try{navigator.clipboard.writeText(r).then(()=>{c.textContent=t().copied;ta.hidden=true},fail)}catch(err){fail()}};
+
+window.claude?.hot?.snapshot?.(()=>({L,lvl,topic,st}));
+const start=d=>{load(d&&d.st?d:null);ui();newQ()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
